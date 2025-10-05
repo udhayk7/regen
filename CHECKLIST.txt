@@ -1,0 +1,106 @@
+# MICROGRID TRADE SIMULATOR - DEMO CHECKLIST
+
+## SETUP COMMANDS (Run these once)
+
+1. Clone the repository (if needed):
+   ```
+   git clone https://github.com/yourusername/microgrid-trade-sim.git
+   cd microgrid-trade-sim
+   ```
+
+2. Install backend dependencies:
+   ```
+   cd backend
+   pip install -r requirements.txt
+   cd ..
+   ```
+
+3. Install frontend dependencies:
+   ```
+   cd frontend
+   npm install
+   cd ..
+   ```
+
+## DEMO EXECUTION (Run these each time)
+
+1. Start the complete demo with one command:
+   ```
+   ./run_demo.sh
+   ```
+   This will:
+   - Start the backend server
+   - Run 10 simulation steps
+   - Execute trades every 3 steps
+   - Display instructions for next steps
+
+2. Start the frontend (in a new terminal):
+   ```
+   cd frontend
+   npm run dev
+   ```
+
+3. Open the dashboard:
+   - Navigate to the URL shown in the terminal (typically http://localhost:5173)
+
+## DEMO INTERACTION STEPS
+
+1. Observe the initial dashboard state:
+   - Check the energy metrics
+   - See node statuses on the grid map
+   - View the energy generation/consumption charts
+
+2. Click "Run Market" to execute trades:
+   - Watch for animated trade flows between nodes
+   - Observe price changes in the market price metric
+   - See new entries appear in the trade history
+
+3. Click "Step Simulation" a few times:
+   - Watch nodes change between surplus/deficit states
+   - Observe the charts updating with new data points
+
+4. Inject an anomaly (in a new terminal):
+   ```
+   ./scripts/force_anomaly.sh
+   ```
+
+5. Click "Step Simulation" to incorporate the anomaly:
+   - Observe the sudden large deficit in one node
+   - Note the color change to deep red
+
+6. Click "Run Market" to see price spike:
+   - Watch the market price increase dramatically
+   - Observe the limited trading due to supply constraints
+
+7. Check the carbon credits marketplace:
+   - See accumulated credits for seller nodes
+   - Create a sell order if desired
+
+## CLEANUP
+
+1. Stop the backend server:
+   ```
+   kill $(cat logs/backend.pid)
+   ```
+
+2. Stop the frontend server:
+   Press Ctrl+C in the terminal where the frontend is running
+
+## TROUBLESHOOTING
+
+If the backend fails to start:
+   ```
+   lsof -i :8000
+   kill -9 <PID>
+   ```
+
+If the frontend shows a blank screen:
+   - Check backend is running: `curl http://localhost:8000/health`
+   - Verify .env file in frontend directory has: `VITE_API_BASE_URL=http://localhost:8000`
+   - Check browser console for errors
+
+If simulation data is not appearing:
+   ```
+   curl http://localhost:8000/simulate/step
+   curl http://localhost:8000/simulate/state
+   ```

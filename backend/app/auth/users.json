@@ -1,0 +1,8 @@
+[
+  {"username": "homeA", "password": "123", "role": "prosumer"},
+  {"username": "homeB", "password": "123", "role": "prosumer"},
+  {"username": "homeC", "password": "123", "role": "prosumer"},
+  {"username": "shop1", "password": "123", "role": "consumer"},
+  {"username": "evstation", "password": "123", "role": "consumer"},
+  {"username": "admin", "password": "admin", "role": "admin"}
+]

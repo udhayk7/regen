@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <filter id="blurFilter">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="url(#bgGradient)" />
+
+  <!-- Header -->
+  <rect x="40" y="40" width="1120" height="80" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+  <circle cx="80" cy="80" r="25" fill="white" fill-opacity="0.5" />
+  <text x="120" y="85" font-family="Arial" font-size="28" fill="white">Microgrid Trade Simulator</text>
+  <rect x="900" y="60" width="120" height="40" rx="10" fill="#14b8a6" />
+  <rect x="1030" y="60" width="100" height="40" rx="10" fill="#10b981" />
+
+  <!-- Top Metrics Row -->
+  <rect x="40" y="140" width="270" height="120" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+  <rect x="330" y="140" width="270" height="120" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+  <rect x="620" y="140" width="270" height="120" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+  <rect x="910" y="140" width="250" height="120" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+
+  <!-- Main Grid -->
+  <rect x="40" y="280" width="400" height="350" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+  <circle cx="120" cy="350" r="20" fill="white" />
+  <circle cx="280" cy="380" r="20" fill="white" />
+  <circle cx="200" cy="480" r="20" fill="white" />
+  <circle cx="300" cy="520" r="20" fill="white" />
+  <circle cx="350" cy="400" r="20" fill="white" />
+
+  <!-- Charts Area -->
+  <rect x="460" y="280" width="450" height="350" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+  <polyline points="490,500 520,480 550,510 580,450 610,470 640,430 670,440 700,400 730,410 760,380 790,390 820,370 850,385 880,350" 
+           stroke="#14b8a6" stroke-width="3" fill="none" />
+  <polyline points="490,520 520,510 550,530 580,500 610,510 640,490 670,500 700,480 730,490 760,470 790,480 820,460 850,470 880,450"
+           stroke="#ef4444" stroke-width="3" fill="none" />
+
+  <!-- Sidebar -->
+  <rect x="930" y="280" width="230" height="170" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+  <rect x="930" y="460" width="230" height="170" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+
+  <!-- Bottom Table -->
+  <rect x="40" y="650" width="1120" height="120" rx="15" fill="white" fill-opacity="0.3" filter="url(#blurFilter)" />
+  
+  <!-- Sample Text -->
+  <text x="600" y="400" font-family="Arial" font-size="24" fill="white" text-anchor="middle">Microgrid Dashboard</text>
+  <text x="600" y="440" font-family="Arial" font-size="18" fill="white" text-anchor="middle">Energy Trading Visualization</text>
+</svg>
